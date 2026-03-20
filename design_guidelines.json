@@ -1,0 +1,138 @@
+{
+  "project_name": "OGDEN Land Design Atlas",
+  "version": "1.0",
+  "aesthetic_direction": {
+    "theme_name": "Digital Monastery / Contemplative Earth",
+    "core_philosophy": "Sophisticated stewardship. A fusion of high-precision land intelligence and spiritual contemplation. The UI should feel like an ancient map coming to life, not a corporate dashboard.",
+    "emotional_tone": ["Grounded", "Sacred", "Precise", "Living", "Timeless"],
+    "visual_metaphors": ["Topographic Layers", "Ancient Manuscripts", "Living Systems", "Stone & Water"]
+  },
+  "typography": {
+    "font_family_base": "Manrope, sans-serif",
+    "font_family_heading": "Cinzel, serif",
+    "font_family_subheading": "Cormorant Garamond, serif",
+    "font_provider": "Google Fonts",
+    "instructions": "Import fonts from Google Fonts: Cinzel (400, 700), Cormorant Garamond (400, 600, 700), Manrope (400, 500, 600, 700). Use Cinzel ONLY for H1 and massive hero text. Use Cormorant Garamond for H2, H3, and narrative text. Use Manrope for all UI elements, inputs, and dense data.",
+    "scale": {
+      "h1": "text-4xl md:text-6xl font-normal tracking-wide",
+      "h2": "text-3xl md:text-4xl font-light italic tracking-tight",
+      "h3": "text-2xl font-normal text-muted-foreground",
+      "body": "text-base leading-relaxed",
+      "caption": "text-xs tracking-widest uppercase text-muted-foreground/80"
+    }
+  },
+  "colors": {
+    "palette_name": "The OGDEN Earth System",
+    "theme_mode": "dark",
+    "backgrounds": {
+      "default": "#1C1B1A",
+      "paper": "#262524",
+      "subtle": "#161514",
+      "overlay": "rgba(28, 27, 26, 0.85)"
+    },
+    "text": {
+      "primary": "#E6E4E0",
+      "secondary": "#A8A49D",
+      "muted": "#75716B",
+      "inverted": "#1C1B1A"
+    },
+    "accents": {
+      "primary": "#C9A66B",
+      "secondary": "#6B8E6B",
+      "tertiary": "#4B7F81",
+      "destructive": "#BF6B59"
+    },
+    "semantic": {
+      "water": "#4B7F81",
+      "earth": "#8C7A6B",
+      "vegetation": "#6B8E6B",
+      "sun": "#C9A66B",
+      "structure": "#75716B"
+    },
+    "gradients": {
+      "gold_dust": "linear-gradient(135deg, rgba(201, 166, 107, 0.2) 0%, rgba(201, 166, 107, 0) 100%)",
+      "deep_forest": "linear-gradient(to bottom, #1C1B1A 0%, #0F1715 100%)"
+    }
+  },
+  "ui_components": {
+    "global_radius": "rounded-lg",
+    "buttons": {
+      "primary": "bg-[#C9A66B] text-[#1C1B1A] hover:bg-[#B3935A] font-medium tracking-wide shadow-[0_2px_10px_rgba(201,166,107,0.2)] transition-all duration-300",
+      "secondary": "bg-[#262524] text-[#E6E4E0] border border-[#C9A66B]/20 hover:border-[#C9A66B]/50 hover:bg-[#2C2B2A] transition-all",
+      "ghost": "text-[#A8A49D] hover:text-[#C9A66B] hover:bg-transparent"
+    },
+    "cards": {
+      "default": "bg-[#262524] border border-[#ffffff]/5 shadow-xl",
+      "glass": "bg-[#1C1B1A]/70 backdrop-blur-xl border border-[#ffffff]/10 shadow-2xl",
+      "interactive": "hover:border-[#C9A66B]/30 transition-colors duration-300 cursor-pointer"
+    },
+    "inputs": {
+      "style": "bg-[#161514] border border-[#ffffff]/10 focus:border-[#C9A66B]/50 focus:ring-1 focus:ring-[#C9A66B]/20 text-[#E6E4E0] placeholder-[#75716B]"
+    },
+    "visual_enhancers": {
+      "texture_overlay": "pointer-events-none fixed inset-0 z-50 opacity-[0.03] mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]",
+      "glass_panel": "backdrop-blur-md bg-[#1C1B1A]/80 border-r border-[#ffffff]/5"
+    }
+  },
+  "layout_strategy": {
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-12 gap-6 p-6 md:p-8",
+    "map_layout": "relative w-full h-screen overflow-hidden",
+    "sidebar": "fixed left-0 top-0 h-full w-80 z-40 transform transition-transform duration-300 ease-in-out",
+    "spacing": {
+      "section_gap": "gap-12 md:gap-24",
+      "internal_padding": "p-6 md:p-8"
+    }
+  },
+  "mapbox_style": {
+    "style_url": "mapbox://styles/mapbox/dark-v11",
+    "customization_notes": "Use 'Standard' or 'Dark' style. Desaturate water to #2A3B3C. Color land #1C1B1A. Color greens #2D3A2D. Make roads very subtle (#333). Enhance terrain hillshading to emphasize topography (3D exaggeration 1.5).",
+    "markers": "Use custom HTML markers. Do not use default pins. Use SVG icons (Lucide) wrapped in circular divs with soft shadows."
+  },
+  "images": {
+    "hero_bg": "https://images.unsplash.com/photo-1727570007284-d3567789bfd5?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "texture_detail": "https://images.unsplash.com/photo-1664091919379-9769001a1e93?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "map_abstract": "https://images.unsplash.com/photo-1749226697962-950d46f7a0f7?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "category_icons": {
+      "water": "Droplet",
+      "sun": "Sun",
+      "wind": "Wind",
+      "soil": "Layers",
+      "structure": "Home",
+      "livestock": "PawPrint",
+      "community": "Users"
+    }
+  },
+  "universal_guidelines": [
+    "NEVER center the main application wrapper. Use 'text-left' by default.",
+    "Remove 'text-align: center' from .App or .App-header in App.css immediately.",
+    "Dark mode is the DEFAULT. Light mode is secondary.",
+    "Use 'sonner' for all notifications.",
+    "Do not use gradients for backgrounds unless it's a subtle noise/grain texture.",
+    "All interactive elements must have 'data-testid'.",
+    "Mapbox GL JS must be initialized with 'preserveDrawingBuffer: true' for exports.",
+    "Use 'lucide-react' for all icons. Stroke width 1.5px for elegance.",
+    "Avoid standard 'blue' links. Use Gold (#C9A66B) or underline."
+  ],
+  "implementation_steps": [
+    {
+      "step": 1,
+      "action": "Install dependencies: @phosphor-icons/react, lucide-react, mapbox-gl, framer-motion, sonner, clsx, tailwind-merge"
+    },
+    {
+      "step": 2,
+      "action": "Configure Tailwind with the OGDEN Earth System colors and fonts."
+    },
+    {
+      "step": 3,
+      "action": "Clean up App.css and index.css. Remove default CRA styles."
+    },
+    {
+      "step": 4,
+      "action": "Create the LayoutShell component (Sidebar + Main Area) using the 'Digital Monastery' glassmorphism style."
+    },
+    {
+      "step": 5,
+      "action": "Implement the MapboxView component as the core background layer."
+    }
+  ]
+}
