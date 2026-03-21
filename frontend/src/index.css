@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   CSS VARIABLES — DARK (DEFAULT)
+───────────────────────────────────────────── */
+:root {
+  --bg: #1C1B1A;
+  --bg-paper: #262524;
+  --bg-subtle: #161514;
+  --text: #E6E4E0;
+  --text-secondary: #A8A49D;
+  --text-muted: #75716B;
+  --accent-gold: #C9A66B;
+  --accent-gold-hover: #B3935A;
+  --accent-sage: #6B8E6B;
+  --accent-teal: #4B7F81;
+  --accent-purple: #7B6B9B;
+  --border: rgba(255, 255, 255, 0.07);
+  --panel-bg: rgba(28, 27, 26, 0.92);
+  --panel-bg-solid: #1E1D1C;
+  --glass-bg: rgba(38, 37, 36, 0.85);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --radius: 8px;
+  --scrollbar-thumb: rgba(201, 166, 107, 0.2);
+  --scrollbar-track: rgba(255, 255, 255, 0.03);
+  --mapbox-popup-bg: #1E1D1C;
+  --mapbox-popup-text: #E6E4E0;
+}
+
+html.dark {
+  --bg: #1C1B1A;
+  --bg-paper: #262524;
+  --bg-subtle: #161514;
+  --text: #E6E4E0;
+  --text-secondary: #A8A49D;
+  --text-muted: #75716B;
+  --accent-gold: #C9A66B;
+  --border: rgba(255, 255, 255, 0.07);
+  --panel-bg: rgba(28, 27, 26, 0.92);
+  --panel-bg-solid: #1E1D1C;
+  --glass-bg: rgba(38, 37, 36, 0.85);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --mapbox-popup-bg: #1E1D1C;
+  --mapbox-popup-text: #E6E4E0;
+}
+
+html:not(.dark) {
+  --bg: #F2EDE4;
+  --bg-paper: #EDE6D9;
+  --bg-subtle: #F9F6F1;
+  --text: #1C1B1A;
+  --text-secondary: #4A4540;
+  --text-muted: #7A756F;
+  --accent-gold: #9B7B4E;
+  --border: rgba(0, 0, 0, 0.08);
+  --panel-bg: rgba(242, 237, 228, 0.94);
+  --panel-bg-solid: #EDE6D9;
+  --glass-bg: rgba(237, 230, 217, 0.88);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --mapbox-popup-bg: #EDE6D9;
+  --mapbox-popup-text: #1C1B1A;
+}
+
+/* ─────────────────────────────────────────────
+   BASE STYLES
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* Typography */
+.font-cinzel { font-family: 'Cinzel', serif; }
+.font-cormorant { font-family: 'Cormorant Garamond', serif; }
+.font-manrope { font-family: 'Manrope', sans-serif; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(201, 166, 107, 0.4); }
+
+/* ─────────────────────────────────────────────
+   MAPBOX OVERRIDES
+───────────────────────────────────────────── */
+.mapboxgl-ctrl-group {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--border) !important;
+  backdrop-filter: blur(12px);
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.mapboxgl-ctrl-group button {
+  background: transparent !important;
+  border-color: var(--border) !important;
+}
+
+.mapboxgl-ctrl-group button:hover {
+  background: rgba(201, 166, 107, 0.1) !important;
+}
+
+.mapboxgl-ctrl-group .mapboxgl-ctrl-icon {
+  filter: invert(1) opacity(0.6);
+}
+
+html:not(.dark) .mapboxgl-ctrl-group .mapboxgl-ctrl-icon {
+  filter: none;
+  opacity: 0.7;
+}
+
+.mapboxgl-popup-content {
+  background: var(--mapbox-popup-bg) !important;
+  color: var(--mapbox-popup-text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: var(--mapbox-popup-bg) !important;
+  border-bottom-color: var(--mapbox-popup-bg) !important;
+}
+
+.mapboxgl-popup-close-button {
+  color: var(--text-muted) !important;
+  font-size: 16px !important;
+  right: 8px !important;
+  top: 6px !important;
+}
+
+.mapboxgl-popup-close-button:hover {
+  color: var(--accent-gold) !important;
+  background: none !important;
+}
+
+/* Draw controls */
+.mapboxgl-ctrl-top-right {
+  top: 72px !important;
+  right: 10px !important;
+}
+
+/* ─────────────────────────────────────────────
+   GRAIN TEXTURE OVERLAY
+───────────────────────────────────────────── */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ─────────────────────────────────────────────
+   PANEL GLASS
+───────────────────────────────────────────── */
+.panel-glass {
+  background: var(--panel-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.panel-solid {
+  background: var(--panel-bg-solid);
+  border: 1px solid var(--border);
+}
+
+/* ─────────────────────────────────────────────
+   SCORE RING
+───────────────────────────────────────────── */
+.score-ring {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* ─────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(201, 166, 107, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(201, 166, 107, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 166, 107, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.animate-slide-right {
+  animation: slideRight 0.3s ease forwards;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s infinite;
+}
+
+/* ─────────────────────────────────────────────
+   HOTSPOT MARKER
+───────────────────────────────────────────── */
+.hotspot-marker {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.hotspot-marker:hover {
+  transform: scale(1.2);
+}
+
+/* ─────────────────────────────────────────────
+   STRUCTURE MARKER
+───────────────────────────────────────────── */
+.structure-marker-el {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.structure-marker-el:hover > div {
+  transform: scale(1.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ─────────────────────────────────────────────
+   SHADCN OVERRIDES  
+───────────────────────────────────────────── */
+@layer base {
+  :root {
+    --background: 35 15% 11%;
+    --foreground: 35 8% 88%;
+    --card: 35 10% 15%;
+    --card-foreground: 35 8% 88%;
+    --popover: 35 10% 13%;
+    --popover-foreground: 35 8% 88%;
+    --primary: 35 55% 60%;
+    --primary-foreground: 35 15% 11%;
+    --secondary: 35 8% 20%;
+    --secondary-foreground: 35 8% 88%;
+    --muted: 35 8% 22%;
+    --muted-foreground: 35 6% 55%;
+    --accent: 35 8% 24%;
+    --accent-foreground: 35 8% 88%;
+    --destructive: 15 45% 55%;
+    --destructive-foreground: 35 8% 88%;
+    --border: 35 8% 20%;
+    --input: 35 8% 18%;
+    --ring: 35 55% 60%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 35 15% 11%;
+    --foreground: 35 8% 88%;
+    --card: 35 10% 15%;
+    --card-foreground: 35 8% 88%;
+    --popover: 35 10% 13%;
+    --popover-foreground: 35 8% 88%;
+    --primary: 35 55% 60%;
+    --primary-foreground: 35 15% 11%;
+    --secondary: 35 8% 20%;
+    --secondary-foreground: 35 8% 88%;
+    --muted: 35 8% 22%;
+    --muted-foreground: 35 6% 55%;
+    --accent: 35 8% 24%;
+    --accent-foreground: 35 8% 88%;
+    --destructive: 15 45% 55%;
+    --destructive-foreground: 35 8% 88%;
+    --border: 35 8% 20%;
+    --input: 35 8% 18%;
+    --ring: 35 55% 60%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
